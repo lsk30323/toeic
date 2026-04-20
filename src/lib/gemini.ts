@@ -109,6 +109,49 @@ export async function generateTTS(text: string): Promise<string> {
   return pcmToWavUrl(base64Audio);
 }
 
+export async function generateQuestionFromVideo(
+  title: string,
+  channel: string,
+  description: string
+): Promise<Question> {
+  const prompt = SYSTEM_PROMPTS.VIDEO_QUESTION(title, channel, description);
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3-flash-preview",
+    contents: prompt,
+    config: {
+      temperature: 0.3,
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          type: { type: Type.STRING, description: "Always LC" },
+          question: { type: Type.STRING, description: "The question text" },
+          script: { type: Type.STRING, description: "The listening script" },
+          options: {
+            type: Type.ARRAY,
+            items: { type: Type.STRING },
+            description: "4 multiple choice options"
+          },
+          answer: { type: Type.INTEGER, description: "Index of the correct option (0-3)" },
+          explanation: { type: Type.STRING, description: "Explanation in Korean" }
+        },
+        required: ["type", "question", "options", "answer", "explanation", "script"]
+      }
+    }
+  });
+
+  const text = response.text;
+  if (!text) throw new Error("Failed to generate question from video");
+
+  try {
+    return JSON.parse(text) as Question;
+  } catch (e) {
+    console.error("JSON Parsing Error:", e);
+    throw new Error("Invalid AI response format");
+  }
+}
+
 export async function getAICoachFeedback(score: number, total: number): Promise<string> {
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
