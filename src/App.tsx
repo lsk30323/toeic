@@ -9,6 +9,7 @@ import Dictation from './pages/Dictation';
 import Review from './pages/Review';
 import Exam from './pages/Exam';
 import Speaking from './pages/Speaking';
+import Youtube from './pages/Youtube';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="rc" element={<Study type="RC" />} />
               <Route path="dictation" element={<Dictation />} />
               <Route path="speaking" element={<Speaking />} />
+              <Route path="youtube" element={<Youtube />} />
               <Route path="review" element={<Review />} />
               <Route path="exam" element={<Exam />} />
             </Route>

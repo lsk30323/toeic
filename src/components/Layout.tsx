@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { logOut, signInWithGoogle } from '../lib/firebase';
-import { BookOpen, Headphones, PenTool, Mic, RotateCcw, Target, LayoutDashboard, LogOut, LogIn, Menu, X } from 'lucide-react';
+import { BookOpen, Headphones, PenTool, Mic, RotateCcw, Target, LayoutDashboard, LogOut, LogIn, Menu, X, Youtube } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export default function Layout() {
@@ -16,6 +16,7 @@ export default function Layout() {
     { name: 'RC 연습', path: '/rc', icon: BookOpen },
     { name: '받아쓰기', path: '/dictation', icon: PenTool },
     { name: '말하기', path: '/speaking', icon: Mic },
+    { name: 'YouTube 학습', path: '/youtube', icon: Youtube },
     { name: '오답 노트', path: '/review', icon: RotateCcw },
     { name: '실전 모의고사', path: '/exam', icon: Target },
   ];
